@@ -1,5 +1,5 @@
 export interface SocialLink {
-  iconName: 'Github' | 'Linkedin';
+  iconName: 'Github' | 'Linkedin' | 'Code2' | 'BarChart3';
   href: string;
   label: string;
 }
