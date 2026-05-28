@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { Mail, Phone, Github, Linkedin, Code2, BarChart3 } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SocialLinks from './SocialLinks';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,26 +60,7 @@ const Contact: React.FC = () => {
           </a>
         </div>
 
-        {/* Social links */}
-        <div className="flex gap-4 justify-center">
-          {[
-            { icon: Github, href: 'https://github.com/BEllis0', label: 'GitHub' },
-            { icon: Linkedin, href: 'https://www.linkedin.com/in/brandon-t-ellis', label: 'LinkedIn' },
-            { icon: Code2, href: 'https://codepen.io/BrandonEllis', label: 'CodePen' },
-            { icon: BarChart3, href: 'https://public.tableau.com/profile/brandon3955', label: 'Tableau' },
-          ].map(({ icon: Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={label}
-              className="p-4 rounded-full border border-white/10 text-gray-400 hover:text-accent hover:border-accent/50 hover:shadow-neon transition-all duration-300"
-            >
-              <Icon size={22} />
-            </a>
-          ))}
-        </div>
+        <SocialLinks size={22} className="justify-center" />
 
         {/* Footer */}
         <div className="mt-20 pt-8 border-t border-white/5">

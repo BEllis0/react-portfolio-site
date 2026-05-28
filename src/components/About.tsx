@@ -1,12 +1,11 @@
 import React, { useEffect, useRef } from 'react';
-import { Github, Linkedin, Code2, BarChart3, Award, LucideIcon } from 'lucide-react';
+import { Award } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { socialLinks, experience, skillCategories } from '../data/about';
+import { experience, skillCategories } from '../data/about';
+import SocialLinks from './SocialLinks';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const iconMap: Record<string, LucideIcon> = { Github, Linkedin, Code2, BarChart3 };
 
 const About: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -73,29 +72,13 @@ const About: React.FC = () => {
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-accent to-neon-cyan rounded-full opacity-50 group-hover:opacity-100 blur transition-opacity duration-500" />
               <img
-                src="https://res.cloudinary.com/btdigital/image/upload/v1587236681/26017635.jpg"
+                src="https://d204t2bnuk7ee7.cloudfront.net/assets/images/26017635.jpg"
                 alt="Brandon Ellis"
                 className="relative w-36 h-36 rounded-full object-cover border-2 border-dark-600"
               />
             </div>
 
-            <div className="flex gap-3">
-              {socialLinks.map(({ iconName, href, label }) => {
-                const Icon = iconMap[iconName];
-                return (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={label}
-                    className="p-3 rounded-lg border border-white/10 text-gray-400 hover:text-accent hover:border-accent/50 hover:shadow-neon transition-all duration-300"
-                  >
-                    <Icon size={20} />
-                  </a>
-                );
-              })}
-            </div>
+            <SocialLinks />
 
             {/* Certifications */}
             <div className="w-full space-y-2 mt-4">

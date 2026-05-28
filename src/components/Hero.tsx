@@ -23,7 +23,7 @@ const Hero: React.FC = () => {
 
         <div className="flex gap-4 justify-center">
           <a
-            href="https://res.cloudinary.com/btdigital/image/upload/v1647639233/resume/Brandon_Ellis_Resume.pdf"
+            href="https://d204t2bnuk7ee7.cloudfront.net/assets/documents/Brandon_Ellis_Resume_5_26.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/20 rounded-md text-gray-300 text-sm font-medium transition-all duration-200 hover:bg-white/10 hover:border-white/40 hover:text-white"
