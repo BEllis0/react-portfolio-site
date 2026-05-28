@@ -9,7 +9,7 @@ echo "🔨 Building production bundle..."
 npm run build
 
 echo "🚀 Syncing to S3..."
-aws s3 sync build/ s3://$BUCKET --delete --region $REGION
+aws s3 sync build/ s3://$BUCKET --delete --exclude "assets/*" --region $REGION
 
 # Cache-bust HTML, cache assets long-term
 aws s3 cp s3://$BUCKET/index.html s3://$BUCKET/index.html \
