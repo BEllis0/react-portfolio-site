@@ -1,9 +1,9 @@
 #!/bin/bash
 set -e
 
-BUCKET="brandontellis-portfolio"
-REGION="us-east-1"
-STACK_NAME="portfolio-site"
+BUCKET="${DEPLOY_BUCKET:?Missing DEPLOY_BUCKET env var}"
+REGION="${AWS_REGION:-us-east-1}"
+STACK_NAME="${STACK_NAME:-portfolio-site}"
 
 echo "🔨 Building production bundle..."
 npm run build

@@ -1,5 +1,6 @@
-STACK_NAME = portfolio-site
-REGION = us-east-1
+include .env
+export
+
 TEMPLATE = infrastructure/template.yaml
 
 .PHONY: dev build deploy infra infra-status destroy
@@ -21,7 +22,7 @@ infra:
 	aws cloudformation deploy \
 		--template-file $(TEMPLATE) \
 		--stack-name $(STACK_NAME) \
-		--region $(REGION) \
+		--region $(AWS_REGION) \
 		--no-fail-on-empty-changeset
 
 ## Deploy infrastructure with custom domain
@@ -30,7 +31,7 @@ infra-domain:
 	aws cloudformation deploy \
 		--template-file $(TEMPLATE) \
 		--stack-name $(STACK_NAME) \
-		--region $(REGION) \
+		--region $(AWS_REGION) \
 		--parameter-overrides DomainName=$$domain \
 		--no-fail-on-empty-changeset
 
@@ -38,7 +39,7 @@ infra-domain:
 infra-status:
 	aws cloudformation describe-stacks \
 		--stack-name $(STACK_NAME) \
-		--region $(REGION) \
+		--region $(AWS_REGION) \
 		--query "Stacks[0].{Status:StackStatus,Outputs:Outputs}" \
 		--output table
 
@@ -46,5 +47,5 @@ infra-status:
 destroy:
 	aws cloudformation delete-stack \
 		--stack-name $(STACK_NAME) \
-		--region $(REGION)
+		--region $(AWS_REGION)
 	@echo "Stack deletion initiated. Run 'make infra-status' to check progress."
