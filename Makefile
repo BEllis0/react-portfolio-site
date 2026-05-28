@@ -3,7 +3,7 @@ export
 
 TEMPLATE = infrastructure/template.yaml
 
-.PHONY: dev build deploy infra infra-status destroy
+.PHONY: dev build deploy ship infra infra-status destroy
 
 ## Local development
 dev:
@@ -15,6 +15,11 @@ build:
 
 ## Deploy app to S3 + invalidate CloudFront
 deploy:
+	./bin/deploy.sh
+
+## Push to GitHub and deploy
+ship:
+	git push origin main
 	./bin/deploy.sh
 
 ## Deploy infrastructure (S3 + CloudFront + ACM)
