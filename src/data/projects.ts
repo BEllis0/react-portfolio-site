@@ -1,8 +1,14 @@
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface Project {
   id: string;
   name: string;
   urlLink: string | null;
-  github: string;
+  links?: ProjectLink[];
+  github?: string;
   technologies: string[];
   details: string;
   images: string[];
@@ -12,12 +18,15 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'gigboard',
-    name: 'Gigboard',
+    name: 'GigBoard',
     urlLink: null,
-    github: 'https://github.com/BEllis0/gigboard-client',
-    technologies: ['React Native', 'Expo', 'TypeScript', 'Firebase', 'Firestore', 'React Navigation', 'Formik'],
-    details: 'A mobile platform for musicians to discover, connect, and collaborate on local gigs. Features location-based discovery, real-time messaging, auth via Firebase, image uploads, and event scheduling. Built with Expo and React Native for cross-platform iOS/Android support.',
-    images: [],
+    links: [
+      { label: 'Website', url: 'https://gigboard.live' },
+      { label: 'Web App', url: 'https://app.gigboard.live' },
+    ],
+    technologies: ['React Native', 'Expo', 'Expo Router', 'TypeScript', 'TanStack Query', 'React Hook Form', 'Zod', 'Firebase', 'Firestore', 'Cloud Functions', 'Google Cloud Vision', 'Astro', 'Tailwind CSS'],
+    details: 'A location-aware marketplace and social network for musicians to find and fill local gigs. Features map-based discovery, auditions, real-time messaging, push notifications, and automated content moderation. Built as a TypeScript monorepo with one Expo codebase for iOS, Android, and web, a serverless Firebase backend, and an Astro marketing site.',
+    images: ['/images/gigboard.png'],
     featured: true,
   },
   {

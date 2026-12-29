@@ -55,9 +55,9 @@ export const experience: Experience[] = [
 ];
 
 export const skillCategories: SkillCategory[] = [
-  { label: 'Front End', skills: ['TypeScript', 'React', 'Angular', 'React Native', 'Redux', 'HTML', 'CSS'] },
-  { label: 'Back End', skills: ['Node.js', 'Python', 'Lambda', 'Express', 'GraphQL', 'API Gateway'] },
-  { label: 'Cloud / DevOps', skills: ['AWS', 'CDK', 'CloudFormation', 'Docker', 'CI/CD', 'IaC', 'Heroku', 'Amplify'] },
-  { label: 'Databases', skills: ['PostgreSQL', 'DynamoDB', 'MongoDB', 'MySQL', 'OpenSearch'] },
-  { label: 'Tools / Techniques', skills: ['Git', 'Webpack', 'Vite', 'OpenAPI', 'MVC Architecture', 'Microservices', 'Event-Driven Architecture', 'RESTful APIs'] },
+  { label: 'Front End', skills: ['TypeScript', 'React', 'Angular', 'React Native', 'Expo', 'Astro', 'Redux', 'HTML', 'CSS'] },
+  { label: 'Back End', skills: ['Node.js', 'Python', 'Lambda', 'Express', 'GraphQL', 'API Gateway', 'Firebase'] },
+  { label: 'Cloud / DevOps', skills: ['AWS', 'GCP', 'CDK', 'CloudFormation', 'Docker', 'CI/CD', 'IaC', 'Heroku', 'Amplify'] },
+  { label: 'Databases', skills: ['PostgreSQL', 'DynamoDB', 'Firestore', 'MongoDB', 'MySQL', 'OpenSearch'] },
+  { label: 'Tools / Techniques', skills: ['Git', 'Vite', 'OpenAPI', 'MVC Architecture', 'Microservices', 'Event-Driven Architecture', 'RESTful APIs'] },
 ];

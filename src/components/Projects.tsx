@@ -35,7 +35,7 @@ const ProjectCard: React.FC<{ project: Project; index: number; featured?: boolea
           </h3>
 
           <p className={`text-gray-400 text-sm leading-relaxed mb-4 transition-all duration-500 ${
-            isHovered ? 'opacity-100 max-h-40' : 'opacity-0 max-h-0'
+            isHovered ? 'opacity-100 max-h-64' : 'opacity-0 max-h-0'
           } overflow-hidden`}>
             {project.details}
           </p>
@@ -56,15 +56,17 @@ const ProjectCard: React.FC<{ project: Project; index: number; featured?: boolea
 
           {/* Links */}
           <div className={`flex gap-3 transition-all duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-accent transition-colors"
-            >
-              <Github size={14} />
-              Code
-            </a>
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-accent transition-colors"
+              >
+                <Github size={14} />
+                Code
+              </a>
+            )}
             {project.urlLink && (
               <a
                 href={project.urlLink}
@@ -76,6 +78,18 @@ const ProjectCard: React.FC<{ project: Project; index: number; featured?: boolea
                 Live
               </a>
             )}
+            {project.links?.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-neon-cyan transition-colors"
+              >
+                <ExternalLink size={14} />
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
       </div>
